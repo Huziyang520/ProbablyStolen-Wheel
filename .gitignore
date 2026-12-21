@@ -1,0 +1,13 @@
+# 本地提取的游戏素材，不提交到远程仓库
+/角色立绘/
+
+# 构建产物
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+local.props
+dev.txt
