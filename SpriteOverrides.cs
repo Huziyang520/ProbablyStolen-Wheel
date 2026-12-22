@@ -223,6 +223,7 @@ namespace ProbablyStolen.Wheel
             float scale = sourceRect.width > 0f ? texture.width / sourceRect.width : 1f;
             Vector4 border = original.border * scale;
             float sizeScale = PortraitScale > 0f ? PortraitScale : 1f;
+            pivotY /= sizeScale;
             Sprite sprite = Sprite.Create(
                 texture,
                 new Rect(0f, 0f, texture.width, texture.height),
