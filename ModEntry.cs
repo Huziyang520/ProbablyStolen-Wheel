@@ -3,7 +3,6 @@
 
 namespace ProbablyStolen.Wheel
 {
-    /// <summary>前置库入口；具体通用能力后续在此注册。</summary>
     public sealed class ModEntry : IMod
     {
         private ModLog log;
@@ -20,6 +19,7 @@ namespace ProbablyStolen.Wheel
 
         public void OnDisable()
         {
+            SpriteOverrides.Clear();
         }
     }
 }

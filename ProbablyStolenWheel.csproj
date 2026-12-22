@@ -10,7 +10,6 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <ModId>probably_stolen_wheel</ModId>
 
-    <!-- 可用环境变量 PROBABLY_STOLEN_DIR 或 dotnet build -p:GameDir="..." 覆盖自动探测。 -->
     <GameDir Condition="'$(GameDir)' == ''">$(PROBABLY_STOLEN_DIR)</GameDir>
     <GameDir Condition="'$(GameDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\Probably Stolen\Probably Stolen.exe')">$(MSBuildThisFileDirectory)..\Probably Stolen</GameDir>
     <GameDir Condition="'$(GameDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\Probably Stolen.exe')">C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen</GameDir>
@@ -33,6 +32,10 @@
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.2D.PixelPerfect">
+      <HintPath>$(ManagedDir)\Unity.2D.PixelPerfect.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">

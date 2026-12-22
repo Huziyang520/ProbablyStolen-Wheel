@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: LicenseRef-MITNC-1.0 -->
 <Manifest>
   <ID>probably_stolen_wheel</ID>
   <Name>深空当铺：可能是轮子</Name>
   <Author>Huziyang520</Author>
-  <ModVersion>0.1.0</ModVersion>
-  <Description>深空当铺通用前置库（工程骨架）。</Description>
+  <ModVersion>0.1.2</ModVersion>
+  <Description>深空当铺通用前置库，提供角色立绘等 SpriteDict 贴图替换能力，关闭像素完美相机并移除贴图 Mipmap，以保证高清立绘以原生分辨率渲染。</Description>
   <GameVersions>
     <Version>1.0.0 - 1.0.1</Version>
   </GameVersions>

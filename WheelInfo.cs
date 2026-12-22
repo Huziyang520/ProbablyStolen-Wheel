@@ -3,7 +3,6 @@
 
 namespace ProbablyStolen.Wheel
 {
-    /// <summary>供依赖模组识别本前置库的公开信息。</summary>
     public static class WheelInfo
     {
         public const string ModId = "probably_stolen_wheel";
