@@ -48,6 +48,14 @@ namespace ProbablyStolen.Wheel
                 Ensure(client.gameObject);
             }
         }
+
+        public static void RemoveAll()
+        {
+            foreach (CustomerOutlineSuppressor suppressor in UnityEngine.Object.FindObjectsOfType<CustomerOutlineSuppressor>(true))
+            {
+                UnityEngine.Object.Destroy(suppressor);
+            }
+        }
     }
 
     [HarmonyLib.HarmonyPatch(typeof(StoreClientMono), "Start")]

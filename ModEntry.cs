@@ -47,6 +47,8 @@ namespace ProbablyStolen.Wheel
         public void OnDisable()
         {
             SpriteOverrides.Clear();
+            WheelSettings.DisableCustomerOutline = false;
+            CustomerOutlineSuppressor.RemoveAll();
         }
     }
 }
