@@ -13,6 +13,7 @@ namespace ProbablyStolen.Wheel
         {
             public Texture2D Texture;
             public Sprite Replacement;
+            public Sprite Original;
             public string OwnerId;
         }
 
@@ -23,6 +24,8 @@ namespace ProbablyStolen.Wheel
         public static int NoMipmapCount { get; private set; }
 
         public static int MaxSourceMipmaps { get; private set; }
+
+        public static float PortraitScale { get; private set; } = 1f;
 
         public static int Apply(LoadedMod mod)
         {
@@ -204,6 +207,7 @@ namespace ProbablyStolen.Wheel
 
             if (entry.Replacement == null)
             {
+                entry.Original = original;
                 entry.Replacement = CreateReplacement(key, entry.Texture, original);
             }
 
@@ -218,17 +222,60 @@ namespace ProbablyStolen.Wheel
             float pivotY = sourceRect.height > 0f ? original.pivot.y / sourceRect.height : 0.5f;
             float scale = sourceRect.width > 0f ? texture.width / sourceRect.width : 1f;
             Vector4 border = original.border * scale;
+            float sizeScale = PortraitScale > 0f ? PortraitScale : 1f;
             Sprite sprite = Sprite.Create(
                 texture,
                 new Rect(0f, 0f, texture.width, texture.height),
                 new Vector2(pivotX, pivotY),
-                original.pixelsPerUnit * scale,
+                original.pixelsPerUnit * scale / sizeScale,
                 0,
                 SpriteMeshType.FullRect,
                 border,
                 false);
             sprite.name = key;
             return sprite;
+        }
+
+        public static void SetPortraitScale(float scale)
+        {
+            scale = Mathf.Clamp(scale, 0.25f, 3f);
+            if (Mathf.Approximately(PortraitScale, scale))
+            {
+                return;
+            }
+
+            PortraitScale = scale;
+            RefreshReplacements();
+        }
+
+        private static void RefreshReplacements()
+        {
+            Dictionary<Sprite, string> old = new Dictionary<Sprite, string>();
+            foreach (KeyValuePair<string, Entry> pair in Entries)
+            {
+                if (pair.Value.Replacement != null)
+                {
+                    old[pair.Value.Replacement] = pair.Key;
+                    DestroyReplacement(pair.Value);
+                }
+            }
+
+            SpriteRenderer[] renderers = UnityEngine.Object.FindObjectsOfType<SpriteRenderer>(true);
+            foreach (SpriteRenderer renderer in renderers)
+            {
+                Sprite current = renderer.sprite;
+                if (current == null || !old.TryGetValue(current, out string key) || !Entries.TryGetValue(key, out Entry entry) || entry.Original == null)
+                {
+                    continue;
+                }
+
+                if (entry.Replacement == null)
+                {
+                    entry.Replacement = CreateReplacement(key, entry.Texture, entry.Original);
+                }
+
+                renderer.sprite = entry.Replacement;
+            }
         }
 
         private static void DestroyReplacement(Entry entry)
