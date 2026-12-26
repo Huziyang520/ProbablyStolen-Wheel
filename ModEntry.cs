@@ -8,6 +8,7 @@ namespace ProbablyStolen.Wheel
         private ModLog log;
         private ConfigEntry<bool> outlineEntry;
         private ConfigEntry<int> scaleEntry;
+        private ConfigEntry<bool> mipmapEntry;
 
         public void Init(ModManifest manifest)
         {
@@ -29,8 +30,16 @@ namespace ProbablyStolen.Wheel
                 () => "关闭顾客描边",
                 () => "关闭角色轮廓上的游戏描边；应用后立即生效。",
                 false);
+            mipmapEntry = config.Define(
+                "keep_mipmaps",
+                true,
+                "立绘",
+                () => "保留贴图 Mipmap",
+                () => "为高分辨率立绘保留 Mipmap 链，减少缩小采样造成的轮廓锯齿；修改后需重启游戏。",
+                true);
             SpriteOverrides.SetPortraitScale(scaleEntry.Value / 100f);
             WheelSettings.DisableCustomerOutline = outlineEntry.Value;
+            WheelSettings.KeepMipmaps = mipmapEntry.Value;
             scaleEntry.OnChanged += value => SpriteOverrides.SetPortraitScale(value / 100f);
             outlineEntry.OnChanged += value =>
             {
@@ -41,7 +50,7 @@ namespace ProbablyStolen.Wheel
 
         public void OnEnable()
         {
-            log.Log("Probably Stolen Wheel loaded.");
+            log.Log("Probably Stolen Wheel loaded. keep mipmaps: " + WheelSettings.KeepMipmaps + ".");
         }
 
         public void OnDisable()

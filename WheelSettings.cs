@@ -6,5 +6,7 @@ namespace ProbablyStolen.Wheel
     internal static class WheelSettings
     {
         public static bool DisableCustomerOutline = true;
+
+        public static bool KeepMipmaps = true;
     }
 }

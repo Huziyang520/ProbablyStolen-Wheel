@@ -6,6 +6,6 @@ namespace ProbablyStolen.Wheel
     public static class WheelInfo
     {
         public const string ModId = "probably_stolen_wheel";
-        public const string Version = "0.1.3";
+        public const string Version = "0.1.4";
     }
 }

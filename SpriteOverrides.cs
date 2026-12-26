@@ -23,6 +23,8 @@ namespace ProbablyStolen.Wheel
 
         public static int NoMipmapCount { get; private set; }
 
+        public static int MipmapKeptCount { get; private set; }
+
         public static int MaxSourceMipmaps { get; private set; }
 
         public static float PortraitScale { get; private set; } = 1f;
@@ -35,12 +37,13 @@ namespace ProbablyStolen.Wheel
             }
 
             NoMipmapCount = 0;
+            MipmapKeptCount = 0;
             MaxSourceMipmaps = 0;
             int count = 0;
             List<string> keys = new List<string>(mod.Textures.Keys);
             foreach (string key in keys)
             {
-                Texture2D texture = RemoveMipmaps(mod.Textures[key]);
+                Texture2D texture = PrepareMipmaps(mod.Textures[key]);
                 if (texture != mod.Textures[key])
                 {
                     UnityEngine.Object.Destroy(mod.Textures[key]);
@@ -68,6 +71,9 @@ namespace ProbablyStolen.Wheel
             }
 
             int count = 0;
+            NoMipmapCount = 0;
+            MipmapKeptCount = 0;
+            MaxSourceMipmaps = 0;
             foreach (string key in keys)
             {
                 if (key == null || !mod.Textures.TryGetValue(key, out Texture2D texture))
@@ -75,12 +81,12 @@ namespace ProbablyStolen.Wheel
                     continue;
                 }
 
-                Texture2D stripped = RemoveMipmaps(texture);
-                if (stripped != texture)
+                Texture2D prepared = PrepareMipmaps(texture);
+                if (prepared != texture)
                 {
                     UnityEngine.Object.Destroy(texture);
-                    mod.Textures[key] = stripped;
-                    texture = stripped;
+                    mod.Textures[key] = prepared;
+                    texture = prepared;
                 }
 
                 if (Register(key, texture, mod.Manifest.ID))
@@ -92,11 +98,40 @@ namespace ProbablyStolen.Wheel
             return count;
         }
 
-        private static Texture2D RemoveMipmaps(Texture2D source)
+        private static Texture2D PrepareMipmaps(Texture2D source)
         {
             if (source == null || source.width <= 0 || source.height <= 0)
             {
                 return source;
+            }
+
+            MaxSourceMipmaps = Math.Max(MaxSourceMipmaps, source.mipmapCount);
+
+            if (WheelSettings.KeepMipmaps)
+            {
+                if (source.mipmapCount > 1)
+                {
+                    source.filterMode = FilterMode.Trilinear;
+                    MipmapKeptCount++;
+                    return source;
+                }
+
+                try
+                {
+                    Texture2D generated = new Texture2D(source.width, source.height, TextureFormat.RGBA32, true);
+                    generated.name = source.name;
+                    generated.SetPixels32(source.GetPixels32());
+                    generated.filterMode = FilterMode.Trilinear;
+                    generated.wrapMode = TextureWrapMode.Clamp;
+                    generated.anisoLevel = 0;
+                    generated.Apply(true, true);
+                    MipmapKeptCount++;
+                    return generated;
+                }
+                catch
+                {
+                    return source;
+                }
             }
 
             try
@@ -109,7 +144,6 @@ namespace ProbablyStolen.Wheel
                 texture.anisoLevel = 0;
                 texture.Apply(false, true);
                 NoMipmapCount++;
-                MaxSourceMipmaps = Math.Max(MaxSourceMipmaps, source.mipmapCount);
                 return texture;
             }
             catch
@@ -139,7 +173,7 @@ namespace ProbablyStolen.Wheel
                 DestroyReplacement(existing);
             }
 
-            texture.filterMode = FilterMode.Bilinear;
+            texture.filterMode = texture.mipmapCount > 1 ? FilterMode.Trilinear : FilterMode.Bilinear;
             texture.wrapMode = TextureWrapMode.Clamp;
             texture.anisoLevel = 0;
             Entries[key] = new Entry { Texture = texture, OwnerId = ownerId };

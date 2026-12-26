@@ -3,8 +3,8 @@
   <ID>probably_stolen_wheel</ID>
   <Name>深空当铺：可能是轮子</Name>
   <Author>Huziyang520</Author>
-  <ModVersion>0.1.3</ModVersion>
-  <Description>深空当铺通用前置库，提供角色立绘等 SpriteDict 贴图替换能力，关闭像素完美相机并移除贴图 Mipmap，以保证高清立绘以原生分辨率渲染；支持立绘基准尺寸实时调整与顾客描边开关。</Description>
+  <ModVersion>0.1.4</ModVersion>
+  <Description>深空当铺通用前置库，提供角色立绘等 SpriteDict 贴图替换能力，关闭像素完美相机并为高清立绘保留 Mipmap 链，以减少缩小采样造成的轮廓毛边；支持立绘基准尺寸实时调整、顾客描边开关与 Mipmap 开关。</Description>
   <GameVersions>
     <Version>1.0.0 - 1.0.1</Version>
   </GameVersions>
